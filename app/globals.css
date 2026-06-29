@@ -1,0 +1,389 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ──────────────────────────────────────────
+   FONT IMPORTS
+────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* ──────────────────────────────────────────
+   CSS VARIABLES – LIGHT MODE (DEFAULT)
+────────────────────────────────────────── */
+:root {
+  /* Surface */
+  --bg-page: #FAFAF8;
+  --bg-subtle: #F3F2ED;
+  --bg-muted: #E8E5DC;
+
+  /* Text */
+  --text-primary: #0A1628;
+  --text-secondary: #374151;
+  --text-muted: #6B7280;
+  --text-invert: #FAFAF8;
+
+  /* Brand */
+  --accent-gold: #D4A017;
+  --accent-gold-hover: #B8860B;
+  --accent-teal: #06B6D4;
+  --accent-teal-hover: #0891B2;
+
+  /* Borders */
+  --border-default: rgba(10, 22, 40, 0.1);
+  --border-subtle: rgba(10, 22, 40, 0.06);
+
+  /* Navy */
+  --navy-900: #0A1628;
+  --navy-800: #0E2040;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgba(10, 22, 40, 0.08);
+  --shadow-md: 0 4px 16px rgba(10, 22, 40, 0.1);
+  --shadow-lg: 0 12px 40px rgba(10, 22, 40, 0.12);
+  --shadow-xl: 0 24px 64px rgba(10, 22, 40, 0.15);
+
+  /* Navbar */
+  --nav-bg: rgba(10, 22, 40, 0.97);
+  --nav-text: rgba(248, 250, 248, 0.9);
+  --nav-text-hover: #FAFAF8;
+  --dropdown-bg: #FFFFFF;
+  --dropdown-text: #0A1628;
+  --dropdown-hover: #F3F2ED;
+
+  /* Cards */
+  --card-bg: #FFFFFF;
+  --card-border: rgba(10, 22, 40, 0.08);
+}
+
+/* ──────────────────────────────────────────
+   CSS VARIABLES – DARK MODE
+────────────────────────────────────────── */
+.dark {
+  --bg-page: #0A1628;
+  --bg-subtle: #0E2040;
+  --bg-muted: #132960;
+
+  --text-primary: #E8F0FE;
+  --text-secondary: #9CA3AF;
+  --text-muted: #6B7280;
+  --text-invert: #0A1628;
+
+  --border-default: rgba(248, 250, 248, 0.1);
+  --border-subtle: rgba(248, 250, 248, 0.06);
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.5);
+  --shadow-xl: 0 24px 64px rgba(0, 0, 0, 0.6);
+
+  --card-bg: #0E2040;
+  --card-border: rgba(248, 250, 248, 0.1);
+
+  --dropdown-bg: #0E2040;
+  --dropdown-text: #E8F0FE;
+  --dropdown-hover: #132960;
+}
+
+/* ──────────────────────────────────────────
+   BASE STYLES
+────────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ──────────────────────────────────────────
+   TYPOGRAPHY
+────────────────────────────────────────── */
+.font-display {
+  font-family: var(--font-playfair), "Playfair Display", Georgia, serif;
+}
+
+/* ──────────────────────────────────────────
+   SCROLL ANIMATIONS
+────────────────────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-28px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.reveal-left.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.reveal-right {
+  opacity: 0;
+  transform: translateX(28px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.reveal-right.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.reveal-scale {
+  opacity: 0;
+  transform: scale(0.95);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal-scale.visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Staggered children */
+.stagger-children > *:nth-child(1) { transition-delay: 0ms; }
+.stagger-children > *:nth-child(2) { transition-delay: 80ms; }
+.stagger-children > *:nth-child(3) { transition-delay: 160ms; }
+.stagger-children > *:nth-child(4) { transition-delay: 240ms; }
+.stagger-children > *:nth-child(5) { transition-delay: 320ms; }
+.stagger-children > *:nth-child(6) { transition-delay: 400ms; }
+
+/* ──────────────────────────────────────────
+   NAVBAR DROPDOWN
+────────────────────────────────────────── */
+.mega-dropdown {
+  background: var(--dropdown-bg);
+  border: 1px solid var(--border-default);
+  box-shadow: var(--shadow-xl);
+}
+
+/* ──────────────────────────────────────────
+   AUTO-SCROLL TICKER (News / Events panels)
+────────────────────────────────────────── */
+.auto-scroll {
+  overflow: hidden;
+  position: relative;
+  mask-image: linear-gradient(to bottom, transparent, black 12%, black 88%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, black 12%, black 88%, transparent);
+}
+
+.auto-scroll-inner {
+  display: flex;
+  flex-direction: column;
+  will-change: transform;
+  animation: smoothScrollLoop 36s linear infinite;
+  transform: translateZ(0);
+}
+
+.auto-scroll:hover .auto-scroll-inner {
+  animation-play-state: paused;
+}
+
+.scroll-block {
+  flex-shrink: 0;
+}
+
+@keyframes smoothScrollLoop {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auto-scroll-inner { animation: none; }
+  .reveal, .reveal-left, .reveal-right, .reveal-scale { opacity: 1; transform: none; }
+}
+
+/* ──────────────────────────────────────────
+   HERO NETWORK ANIMATION
+────────────────────────────────────────── */
+.network-node {
+  animation: nodePulse 2.5s ease-in-out infinite;
+}
+
+.network-node:nth-child(2) { animation-delay: 0.4s; }
+.network-node:nth-child(3) { animation-delay: 0.8s; }
+.network-node:nth-child(4) { animation-delay: 1.2s; }
+.network-node:nth-child(5) { animation-delay: 1.6s; }
+.network-node:nth-child(6) { animation-delay: 2.0s; }
+
+@keyframes nodePulse {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+
+.network-edge {
+  stroke-dasharray: 200;
+  stroke-dashoffset: 200;
+  animation: edgeTravel 3s ease-in-out infinite;
+}
+
+.network-edge:nth-child(odd) { animation-delay: 1s; }
+
+@keyframes edgeTravel {
+  0% { stroke-dashoffset: 200; opacity: 0.1; }
+  50% { stroke-dashoffset: 0; opacity: 0.5; }
+  100% { stroke-dashoffset: -200; opacity: 0.1; }
+}
+
+/* ──────────────────────────────────────────
+   TYPEWRITER EFFECT
+────────────────────────────────────────── */
+.typewriter-cursor::after {
+  content: "|";
+  animation: blink 0.7s step-end infinite;
+  color: #D4A017;
+  font-weight: 300;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* ──────────────────────────────────────────
+   CARD COMPONENTS
+────────────────────────────────────────── */
+.cse-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.3s ease, transform 0.3s ease, border-color 0.3s ease;
+}
+
+.cse-card:hover {
+  box-shadow: var(--shadow-xl);
+  transform: translateY(-4px);
+  border-color: rgba(212, 160, 23, 0.3);
+}
+
+/* ──────────────────────────────────────────
+   PLACEHOLDER IMAGE
+────────────────────────────────────────── */
+.placeholder-img {
+  background: linear-gradient(135deg, #0E2040 0%, #132960 50%, #0A1628 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.placeholder-img::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 10px,
+    rgba(255, 255, 255, 0.02) 10px,
+    rgba(255, 255, 255, 0.02) 11px
+  );
+}
+
+/* ──────────────────────────────────────────
+   SECTION DIVIDER
+────────────────────────────────────────── */
+.section-divider {
+  width: 64px;
+  height: 3px;
+  background: linear-gradient(90deg, #D4A017, #E8B830);
+  border-radius: 2px;
+}
+
+/* ──────────────────────────────────────────
+   FOCUS STYLES (Accessibility)
+────────────────────────────────────────── */
+*:focus-visible {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ──────────────────────────────────────────
+   MARQUEE TICKER
+────────────────────────────────────────── */
+.ticker-track {
+  display: flex;
+  white-space: nowrap;
+  animation: tickerScroll 40s linear infinite;
+}
+
+.ticker-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes tickerScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ──────────────────────────────────────────
+   GOLD GRADIENT TEXT UTILITY
+────────────────────────────────────────── */
+.text-gold-gradient {
+  background: linear-gradient(135deg, #D4A017 0%, #E8B830 50%, #F5D060 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ──────────────────────────────────────────
+   NAV UNDERLINE ANIMATION
+────────────────────────────────────────── */
+.nav-link-underline {
+  position: relative;
+}
+
+.nav-link-underline::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, #D4A017, #E8B830);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+.nav-link-underline:hover::after,
+.nav-link-underline.active::after {
+  transform: scaleX(1);
+}
+
+/* ──────────────────────────────────────────
+   RESEARCH AREA CARD ICON GLOW
+────────────────────────────────────────── */
+.research-icon-wrap {
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.group:hover .research-icon-wrap {
+  box-shadow: 0 0 24px rgba(6, 182, 212, 0.4);
+  transform: scale(1.08);
+}
+
+/* ──────────────────────────────────────────
+   SCROLLBAR (webkit)
+────────────────────────────────────────── */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(10, 22, 40, 0.2); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(10, 22, 40, 0.35); }
+
+.dark ::-webkit-scrollbar-thumb { background: rgba(248, 250, 248, 0.15); }
+.dark ::-webkit-scrollbar-thumb:hover { background: rgba(248, 250, 248, 0.25); }
